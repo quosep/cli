@@ -521,7 +521,7 @@ fn run() -> Result<(), Box<dyn Error>> {
         if command == "validate" {
             println!(
                 "QCI {} circuit valid: source={circuit_label}, qubits={}, classical_bits={}, operations={}",
-                circuit.ir_version,
+                circuit.qci_version,
                 circuit.num_qubits,
                 circuit.num_clbits,
                 circuit.operations.len()
