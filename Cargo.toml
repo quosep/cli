@@ -1,6 +1,6 @@
 [package]
 name = "quosep"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 rust-version = "1.85"
 description = "The quosep command-line entry point for the Quosep platform"
@@ -22,5 +22,5 @@ quosep-qsim = { git = "https://github.com/quosep/qsim", rev = "5c2dceb0642e1dc76
 quosep-qplanner = { git = "https://github.com/quosep/qplanner", rev = "17bf044d3463fbb9f7541e45c727da76d50509e1" }
 quosep-qopt = { git = "https://github.com/quosep/qopt", rev = "b181e44ba22e5e62d3d9a1007e62d5e11cae27c6" }
 quosep-qshrink = { git = "https://github.com/quosep/qshrink", rev = "85d9ace2251f5c113e712ba52b3a9df37f9874a9" }
-quosep-qreport = { git = "https://github.com/quosep/qreport", rev = "25534491b82aed009e5d0f1ce6e1b5ef348fc396", features = ["platform-adapters"] }
+quosep-qreport = { git = "https://github.com/quosep/qreport", rev = "ec8054243f0ff2c25f0740d20f827fae3acfdb05", features = ["platform-adapters"] }
 quosep-qcuda = { git = "https://github.com/quosep/qcuda", rev = "3beb71c27cda2577e6921b9da6f999c38037d4bf", default-features = false, features = ["cuda"], optional = true }
