@@ -940,8 +940,13 @@ x q[0];
             CircuitCostModel::GateCount,
         )
         .expect("optimization should complete");
-        let report =
-            applied_optimization_report("redundant-x", &circuit, &result, QPROOF_VERSION, QPROOF_SOURCE_REVISION);
+        let report = applied_optimization_report(
+            "redundant-x",
+            &circuit,
+            &result,
+            QPROOF_VERSION,
+            QPROOF_SOURCE_REVISION,
+        );
         let tex = render(&report, LatexConfig::default()).expect("report should render");
         assert!(tex.contains("Accepted verified rewrites: 1"));
         assert!(tex.contains(QPROOF_VERSION));
