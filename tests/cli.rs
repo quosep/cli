@@ -12,7 +12,7 @@ fn validate_command_checks_the_builtin_bell_circuit() {
         "quosep failed: {}",
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(String::from_utf8_lossy(&output.stdout).contains("QCI 1.0 circuit valid"));
+    assert!(String::from_utf8_lossy(&output.stdout).contains("QCI 0.3.0 circuit valid"));
 }
 
 #[test]
@@ -177,7 +177,7 @@ c[1] = measure q[1];
         String::from_utf8_lossy(&output.stderr)
     );
     let stdout = String::from_utf8_lossy(&output.stdout);
-    assert!(stdout.contains("QCI 1.0 circuit valid"));
+    assert!(stdout.contains("QCI 0.3.0 circuit valid"));
     assert!(stdout.contains("qubits=2"));
     assert!(stdout.contains("classical_bits=2"));
     fs::remove_file(input_path).expect("temporary OpenQASM input should be removable");
