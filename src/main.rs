@@ -678,7 +678,6 @@ fn selected_optimization_report(
             Section::new("Selection").with_block(Block::BulletList(vec![
                 format!("QProof version: {qproof_version}"),
                 format!("QProof source revision: {qproof_source_revision}"),
-                format!("QProof source revision: {qproof_source_revision}"),
                 format!("Applied selected candidates: {}", result.applied_rewrites.len()),
                 "Unselected candidates were not applied.".into(),
             ])),
@@ -695,6 +694,7 @@ fn applied_optimization_report(
     original: &Circuit,
     result: &quosep_qopt::egraph::qci::QciEGraphResult,
     qproof_version: &str,
+    qproof_source_revision: &str,
 ) -> Report {
     let rewrite_rows = result
         .applied_rewrites
@@ -724,7 +724,7 @@ fn applied_optimization_report(
     Report {
         title: "Quosep applied optimization".into(),
         abstract_text: Some(
-            "Only transformations admitted by the pinned QProof catalog are included. Resource-limited saturation is not a global-optimality claim.".into(),
+            "Only transformations admitted by the QProof SemVer release are included. Resource-limited saturation is not a global-optimality claim.".into(),
         ),
         sections: vec![
             Section::new("Input").with_block(Block::Paragraph(format!(
@@ -734,6 +734,7 @@ fn applied_optimization_report(
             ))),
             Section::new("Optimization").with_block(Block::BulletList(vec![
                 format!("QProof version: {qproof_version}"),
+                format!("QProof source revision: {qproof_source_revision}"),
                 format!("Accepted verified rewrites: {}", result.accepted_rewrites),
                 "Cost model: gate-count".into(),
                 format!("Extracted cost: {}", result.cost),
