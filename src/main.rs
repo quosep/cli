@@ -4,7 +4,7 @@ use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation};
 #[cfg(feature = "cuda")]
 use quosep_qcuda::CudaBackend;
 use quosep_qopt::{
-    ProofCatalog, QPROOF_CATALOG_REVISION,
+    ProofCatalog, QPROOF_VERSION, QPROOF_SOURCE_REVISION,
     egraph::{
         SaturationLimits,
         qci::{CircuitCostModel, optimize_qci_circuit},
@@ -297,9 +297,10 @@ fn run() -> Result<(), Box<dyn Error>> {
                     }
                 };
                 circuit.validate()?;
-                let catalog = ProofCatalog::qproof_v1();
+                let catalog = ProofCatalog::qproof();
                 let result = generate_candidates(&circuit, &catalog)?;
-                println!("proof catalog: {}", result.proof_catalog_revision);
+                println!("QProof version: {}", result.qproof_version);
+                println!("QProof source revision: {}", result.qproof_source_revision.unwrap_or("unavailable"));
                 println!("proposals: {}", result.candidates.len());
                 for candidate in &result.candidates {
                     println!(
@@ -362,7 +363,8 @@ fn run() -> Result<(), Box<dyn Error>> {
                     )?;
                     let source = quosep_openqasm3_layer::to_openqasm(&result.circuit)?;
                     fs::write(&output_path, source)?;
-                    println!("proof catalog: {QPROOF_CATALOG_REVISION}");
+                    println!("QProof version: {QPROOF_VERSION}");
+                    println!("QProof source revision: {QPROOF_SOURCE_REVISION}");
                     println!("selection: automatic equality saturation");
                     println!("accepted rewrites: {}", result.accepted_rewrites);
                     println!(
@@ -402,7 +404,8 @@ fn run() -> Result<(), Box<dyn Error>> {
                             &circuit_label,
                             &circuit,
                             &result,
-                            QPROOF_CATALOG_REVISION,
+                            QPROOF_VERSION,
+                            QPROOF_SOURCE_REVISION,
                         );
                         let tex = render(&report, LatexConfig::default())?;
                         fs::write(&report_path, tex)?;
@@ -413,7 +416,7 @@ fn run() -> Result<(), Box<dyn Error>> {
                         quosep_qopt::apply_selected_candidates(&circuit, &candidate_fingerprints)?;
                     let source = quosep_openqasm3_layer::to_openqasm(&result.circuit)?;
                     fs::write(&output_path, source)?;
-                    println!("proof catalog: {QPROOF_CATALOG_REVISION}");
+                    println!("QProof version: {QPROOF_VERSION}");
                     println!(
                         "selection: explicit ({} candidate(s))",
                         result.applied_rewrites.len()
@@ -437,7 +440,8 @@ fn run() -> Result<(), Box<dyn Error>> {
                             &circuit_label,
                             &circuit,
                             &result,
-                            QPROOF_CATALOG_REVISION,
+                            QPROOF_VERSION,
+                            QPROOF_SOURCE_REVISION,
                         );
                         let tex = render(&report, LatexConfig::default())?;
                         fs::write(&report_path, tex)?;
@@ -635,7 +639,8 @@ fn selected_optimization_report(
     circuit_label: &str,
     original: &Circuit,
     result: &quosep_qopt::SelectedOptimizationResult,
-    proof_catalog_revision: &str,
+    qproof_version: &str,
+    qproof_source_revision: &str,
 ) -> Report {
     let rewrite_rows = result
         .applied_rewrites
@@ -668,7 +673,9 @@ fn selected_optimization_report(
         sections: vec![
             Section::new("Input").with_block(Block::Paragraph(format!("Source: {circuit_label}. Operations: {}. Qubits: {}.", original.operations.len(), original.num_qubits))),
             Section::new("Selection").with_block(Block::BulletList(vec![
-                format!("QProof catalog revision: {proof_catalog_revision}"),
+                format!("QProof version: {qproof_version}"),
+                format!("QProof source revision: {qproof_source_revision}"),
+                format!("QProof source revision: {qproof_source_revision}"),
                 format!("Applied selected candidates: {}", result.applied_rewrites.len()),
                 "Unselected candidates were not applied.".into(),
             ])),
@@ -684,7 +691,7 @@ fn applied_optimization_report(
     circuit_label: &str,
     original: &Circuit,
     result: &quosep_qopt::egraph::qci::QciEGraphResult,
-    proof_catalog_revision: &str,
+    qproof_version: &str,
 ) -> Report {
     let rewrite_rows = result
         .applied_rewrites
@@ -723,7 +730,7 @@ fn applied_optimization_report(
                 original.num_qubits
             ))),
             Section::new("Optimization").with_block(Block::BulletList(vec![
-                format!("QProof catalog revision: {proof_catalog_revision}"),
+                format!("QProof version: {qproof_version}"),
                 format!("Accepted verified rewrites: {}", result.accepted_rewrites),
                 "Cost model: gate-count".into(),
                 format!("Extracted cost: {}", result.cost),
@@ -931,10 +938,10 @@ x q[0];
         )
         .expect("optimization should complete");
         let report =
-            applied_optimization_report("redundant-x", &circuit, &result, QPROOF_CATALOG_REVISION);
+            applied_optimization_report("redundant-x", &circuit, &result, QPROOF_VERSION, QPROOF_SOURCE_REVISION);
         let tex = render(&report, LatexConfig::default()).expect("report should render");
         assert!(tex.contains("Accepted verified rewrites: 1"));
-        assert!(tex.contains(QPROOF_CATALOG_REVISION));
+        assert!(tex.contains(QPROOF_VERSION));
         assert!(tex.contains("Saturated"));
         assert!(tex.contains("original QCI circuit was not mutated"));
     }
