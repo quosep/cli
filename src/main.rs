@@ -4,7 +4,7 @@ use quosep_qci::{Circuit, Control, Gate, GateOperation, Operation};
 #[cfg(feature = "cuda")]
 use quosep_qcuda::CudaBackend;
 use quosep_qopt::{
-    ProofCatalog, QPROOF_VERSION, QPROOF_SOURCE_REVISION,
+    ProofCatalog, QPROOF_SOURCE_REVISION, QPROOF_VERSION,
     egraph::{
         SaturationLimits,
         qci::{CircuitCostModel, optimize_qci_circuit},
@@ -300,7 +300,10 @@ fn run() -> Result<(), Box<dyn Error>> {
                 let catalog = ProofCatalog::qproof();
                 let result = generate_candidates(&circuit, &catalog)?;
                 println!("QProof version: {}", result.qproof_version);
-                println!("QProof source revision: {}", result.qproof_source_revision.unwrap_or("unavailable"));
+                println!(
+                    "QProof source revision: {}",
+                    result.qproof_source_revision.unwrap_or("unavailable")
+                );
                 println!("proposals: {}", result.candidates.len());
                 for candidate in &result.candidates {
                     println!(
