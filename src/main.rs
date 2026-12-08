@@ -530,7 +530,7 @@ fn run() -> Result<(), Box<dyn Error>> {
         }
 
         let request = mode.request(shots, seed);
-        let mut registry = BackendRegistry::new();
+        let registry = BackendRegistry::new();
         let selection = if let Some(name) = backend_name {
             let id = BackendId::new(name)?;
             if id.as_str() == "nvidia.cuda.statevector" {
