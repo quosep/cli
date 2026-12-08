@@ -19,8 +19,8 @@ cuda = ["dep:quosep-qcuda"]
 quosep-qci = { git = "https://github.com/quosep/qci", rev = "31eeebd29d24e749f08ff4d49d131dfb54da0ba7", default-features = false }
 quosep-openqasm3-layer = { git = "https://github.com/quosep/openqasm3-layer", rev = "19f8e8ebb79ed6ff553467bbd7c8c165aedc7377" }
 quosep-qsim = { git = "https://github.com/quosep/qsim", rev = "69ad4cb9cf0ae3833f5e65fa56848e4a7f3feb4f" }
-quosep-qplanner = { git = "https://github.com/quosep/qplanner", rev = "06c0c02f803b1f581e87c7fd957333acc54f234c" }
-quosep-qopt = { git = "https://github.com/quosep/qopt", rev = "b181e44ba22e5e62d3d9a1007e62d5e11cae27c6" }
-quosep-qshrink = { git = "https://github.com/quosep/qshrink", rev = "a094c3266b85a4edf240d824b304c2141799b35e" }
+quosep-qplanner = { git = "https://github.com/quosep/qplanner", rev = "b30955b0df1ffae588ac335ccca1b41807a217bf" }
+quosep-qopt = { git = "https://github.com/quosep/qopt", rev = "293db6fad5b4026bf6112ebfa1f81c3967676413" }
+quosep-qshrink = { git = "https://github.com/quosep/qshrink", rev = "14c46bb916922cb67c289cc58556b5df13d5f11a" }
 quosep-qreport = { git = "https://github.com/quosep/qreport", rev = "44423bb9dde85065bbe4313e917b92e18cabd91c", features = ["platform-adapters"] }
-quosep-qcuda = { git = "https://github.com/quosep/qcuda", rev = "6566742c5f53da93488810d6fbc7ec7cfcdf52c9", default-features = false, features = ["cuda"], optional = true }
+quosep-qcuda = { git = "https://github.com/quosep/qcuda", rev = "bfcf6ba31d922f63ba6c39ee14fa8db206698586", default-features = false, features = ["cuda"], optional = true }
