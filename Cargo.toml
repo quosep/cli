@@ -17,7 +17,7 @@ cuda = ["dep:quosep-qcuda"]
 
 [dependencies]
 quosep-qci = { git = "https://github.com/quosep/qci", rev = "31eeebd29d24e749f08ff4d49d131dfb54da0ba7", default-features = false }
-quosep-openqasm3-layer = { git = "https://github.com/quosep/openqasm3-layer", rev = "19f8e8ebb79ed6ff553467bbd7c8c165aedc7377" }
+quosep-openqasm3-layer = { git = "https://github.com/quosep/openqasm3-layer", rev = "6fac393abc8f825df60dc8741894f75689fe143d" }
 quosep-qsim = { git = "https://github.com/quosep/qsim", rev = "69ad4cb9cf0ae3833f5e65fa56848e4a7f3feb4f" }
 quosep-qplanner = { git = "https://github.com/quosep/qplanner", rev = "08bb1df603e8c6285ac24493331bdf82bac470c8" }
 quosep-qopt = { git = "https://github.com/quosep/qopt", rev = "7117f746396e5644d750af529d009de19e81651d" }
